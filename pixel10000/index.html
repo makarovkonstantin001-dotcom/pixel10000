@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIXEL 10000 — рынок пикселей 10000×10000</title>
+<meta name="description" content="Холст 10 000 × 10 000 пикселей. Купите свой участок за 1 ₽/px или перепродайте его дороже.">
+<meta name="theme-color" content="#eef0e7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="brand-text">
+        <b>PIXEL 10000</b>
+        <span>холст 10 000 × 10 000</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <span class="top-pill"><i class="ping"></i> 1 px = 1 ₽</span>
+      <span class="top-pill dim">комиссия при перепродаже 10%</span>
+      <button type="button" class="top-pill balance-pill" id="topBalanceBtn" title="Пополнить внутренний баланс">Баланс: <b id="topBalance">0 ₽</b></button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="user-pill" id="userBtn" title="Аккаунт">
+        <span class="user-avatar" id="userAvatar">?</span>
+        <span class="user-name" id="userName">Войти</span>
+      </button>
+      <span class="demo-badge" title="Прототип: платежи имитируются, реальные деньги не списываются">ДЕМО</span>
+      <button class="icon-btn" id="helpBtn" title="Как это работает" aria-label="Как это работает">?</button>
+      <button class="icon-btn only-mobile" id="mobilePanelBtn" title="Панель" aria-label="Открыть панель">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="panel-scrim" id="panelScrim"></div>
+
+  <main class="workspace">
+
+    <aside class="panel" id="sidebar">
+      <div class="panel-stats">
+        <div class="stat">
+          <span class="stat-label">Продано</span>
+          <span class="stat-value" id="statSold">0</span>
+          <span class="stat-sub">пикселей</span>
+        </div>
+        <div class="stat accent-cyan">
+          <span class="stat-label">Средняя</span>
+          <span class="stat-value" id="statAvg">—</span>
+          <span class="stat-sub">₽ / пиксель</span>
+        </div>
+        <div class="stat accent-pink">
+          <span class="stat-label">Медиана</span>
+          <span class="stat-value" id="statMedian">—</span>
+          <span class="stat-sub">₽ / пиксель</span>
+        </div>
+      </div>
+      <div class="fillbar"><i id="fillbar"></i></div>
+      <div class="fillcaption">
+        <span>заполнено <b id="fillPct">0%</b></span>
+        <span>100 000 000 px</span>
+      </div>
+
+      <div class="wallet">
+        <div class="wallet-text">
+          <span>Внутренний баланс</span>
+          <b id="walletBalance">0 ₽</b>
+        </div>
+        <button type="button" class="btn btn-ghost wallet-btn" id="walletTopUp">Пополнить</button>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="buy" role="tab">Покупка</button>
+        <button class="tab-btn" data-tab="market" role="tab">Маркет <b class="tab-count" id="tabMarketCount">0</b></button>
+        <button class="tab-btn" data-tab="my" role="tab">Мои <b class="tab-count" id="tabMyCount">0</b></button>
+      </nav>
+
+      <div class="panel-body">
+
+        <section class="tab-pane active" id="tab-buy">
+          <div class="pane-head">
+            <h3>Новый участок</h3>
+            <span class="hint">1 ₽ за пиксель</span>
+          </div>
+          <p class="hint">Выделите область на карте или введите координаты.</p>
+
+          <div class="coord-grid">
+            <label>X <input id="selX" type="number" min="0" max="9999" placeholder="—"></label>
+            <label>Y <input id="selY" type="number" min="0" max="9999" placeholder="—"></label>
+            <label>Ширина <input id="selW" type="number" min="1" max="10000" placeholder="—"></label>
+            <label>Высота <input id="selH" type="number" min="1" max="10000" placeholder="—"></label>
+          </div>
+
+          <div class="sel-summary">
+            <div><span>Площадь</span><b id="selArea">—</b></div>
+            <div><span>Стоимость</span><b id="selPrice" class="price-accent">—</b></div>
+          </div>
+          <div class="sel-error" id="selError" hidden></div>
+          <div class="sel-hint" id="selHint">Потяните мышью по свободному месту на холсте →</div>
+
+          <button class="btn btn-primary btn-block" id="buyBtn" disabled>Выделите участок</button>
+          <p class="micro">После оплаты участок сразу появится на холсте. Ссылка и цвет привлекают внимание покупателей на вторичном рынке.</p>
+
+          <div class="divider"><span>Оформление</span><i>необязательно</i></div>
+
+          <div class="field">
+            <label for="buyTitle">Название</label>
+            <input id="buyTitle" maxlength="40" placeholder="Например, «Мой уголок»">
+          </div>
+          <div class="field">
+            <label for="buyLink">Ссылка</label>
+            <input id="buyLink" maxlength="200" placeholder="https://ваш-сайт.ru">
+          </div>
+          <div class="field">
+            <span class="fld-label">Цвет участка</span>
+            <div class="palette" id="buyPalette"></div>
+          </div>
+        </section>
+
+        <section class="tab-pane" id="tab-market">
+          <div class="pane-head">
+            <h3>Вторичный рынок</h3>
+            <span class="hint">продают владельцы</span>
+          </div>
+
+          <div class="market-summary">
+            <div class="ms-card">
+              <span>Средняя цена</span>
+              <b id="mAvg">—</b>
+              <small>₽ / px</small>
+            </div>
+            <div class="ms-card">
+              <span>Медиана</span>
+              <b id="mMedian">—</b>
+              <small>₽ / px</small>
+            </div>
+          </div>
+
+          <div class="ms-row">
+            <span>Активных лотов: <b id="mCount">0</b></span>
+            <span>Объём торгов: <b id="mVolume">0 ₽</b></span>
+          </div>
+
+          <div class="hist" id="hist" aria-hidden="true"></div>
+          <div class="hist-caption"><span id="histMin">—</span><span>цена, ₽ / px</span><span id="histMax">—</span></div>
+
+          <div class="list-head">
+            <span>Лоты продавцов</span>
+            <select id="marketSort" aria-label="Сортировка">
+              <option value="price-asc">Сначала дешёвые</option>
+              <option value="price-desc">Сначала дорогие</option>
+              <option value="size-desc">По площади</option>
+              <option value="new">Новые</option>
+            </select>
+          </div>
+          <div class="listing-list" id="marketList"></div>
+
+          <div class="list-head sales-head"><span>Последние сделки</span></div>
+          <div class="sales-list" id="salesList"></div>
+        </section>
+
+        <section class="tab-pane" id="tab-my">
+          <div class="pane-head">
+            <h3>Мои пиксели</h3>
+            <span class="hint">вы — владелец</span>
+          </div>
+
+          <div class="me-grid">
+            <div><span>Участков</span><b id="mePlots">0</b></div>
+            <div><span>Пикселей</span><b id="mePixels">0</b></div>
+            <div><span>Потрачено</span><b id="meSpent">0 ₽</b></div>
+            <div><span>Заработано</span><b id="meEarned">0 ₽</b></div>
+          </div>
+
+          <div class="list-head"><span>Мои участки</span></div>
+          <div class="my-list" id="myList"></div>
+          <div class="empty" id="myEmpty" hidden>
+            <div class="empty-icon">▦</div>
+            <b>Пока нет участков</b>
+            <span>Выделите область на карте и купите первый пиксель — он появится здесь.</span>
+            <button class="btn btn-primary" id="emptyBuyBtn">Выбрать участок</button>
+          </div>
+
+          <div class="list-head sales-head"><span>Мои покупки</span></div>
+          <div class="sales-list" id="mySalesList"></div>
+        </section>
+
+      </div>
+    </aside>
+    <section class="map-wrap" id="mapWrap">
+      <canvas id="map"></canvas>
+
+      <div class="map-tools" role="toolbar" aria-label="Инструменты карты">
+        <button class="tool active" id="toolSelect" title="Выделение области (S)" aria-label="Выделение области">
+          <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+        </button>
+        <button class="tool" id="toolPan" title="Перемещение (H или пробел)" aria-label="Перемещение">
+          <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+        </button>
+        <span class="tool-sep"></span>
+        <button class="tool" id="zoomIn" title="Приблизить (+)" aria-label="Приблизить">+</button>
+        <button class="tool" id="zoomOut" title="Отдалить (−)" aria-label="Отдалить">−</button>
+        <button class="tool" id="fitBtn" title="Показать всю карту (F)" aria-label="Показать всю карту">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+        </button>
+        <span class="tool-sep"></span>
+        <button class="tool" id="exportBtn" title="Скачать текущий вид в PNG" aria-label="Скачать PNG">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        </button>
+      </div>
+
+      <div class="map-tip" id="mapTip" hidden></div>
+
+      <div class="map-coords" id="coords">X 5 000 · Y 5 000 · 20%</div>
+
+      <div class="map-legend">
+        <span><i class="lg lg-mine"></i> мои</span>
+        <span><i class="lg lg-sale"></i> продаются</span>
+      </div>
+
+      <div class="scalebar" id="scalebar"><i></i><span>1 000 px</span></div>
+
+      <div class="minimap-wrap">
+        <canvas id="minimap"></canvas>
+        <span class="minimap-label">вся карта</span>
+      </div>
+
+      <div class="map-onboard" id="mapOnboard">
+        <b>Потяните мышью</b> <span>чтобы выделить участок</span>
+        <button id="onboardClose" aria-label="Скрыть подсказку">×</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div class="toasts" id="toasts"></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+</div>
+<script src="js/store.js"></script>
+<script src="js/api.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
